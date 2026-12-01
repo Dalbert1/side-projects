@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2a1a10">
+<meta name="description" content="Crude Cab: haul rowdy oilfield hands across Elk City, Oklahoma to Country Palace and The Longhorn before the clock runs out.">
+<title>Crude Cab</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Special+Elite&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="app">
+  <div id="canvas-host"></div>
+
+  <div id="hud" class="hidden">
+    <div id="top">
+      <div id="tl" class="pill">
+        <div id="clock">75</div>
+        <div id="cash">$0</div>
+      </div>
+      <div id="guide">
+        <div id="arrow"><svg viewBox="0 0 40 40"><path d="M20 3 L34 30 L20 23 L6 30 Z" /></svg></div>
+        <div id="instr"></div>
+        <div id="dest"></div>
+      </div>
+      <div id="tr">
+        <canvas id="minimap" width="240" height="240"></canvas>
+        <button id="pause-btn" aria-label="Pause">II</button>
+      </div>
+    </div>
+
+    <div id="fare" class="hidden">
+      <div id="fare-who"></div>
+      <div class="bar"><div id="fare-fill"></div></div>
+      <div id="fare-row"><span id="fare-tips">Tips $0</span><span id="fare-q"><i>&#129314;</i><span class="qbar"><span id="q-fill"></span></span></span></div>
+    </div>
+
+    <div id="popups"></div>
+    <div id="toast" class="hidden"></div>
+    <div id="bubble" class="hidden"><b id="bubble-who"></b><span id="bubble-text"></span></div>
+    <div id="delivered" class="hidden"></div>
+
+    <div id="street"><span id="street-name"></span><span id="mph">0 MPH</span></div>
+
+    <div id="steer-zone"><div id="steer-base"><div id="steer-knob"></div></div><span class="zone-hint">DRAG TO STEER</span></div>
+    <button id="brake" class="pedal">BRAKE</button>
+    <button id="gas" class="pedal">GAS</button>
+  </div>
+
+  <div id="title" class="overlay">
+    <div class="poster">
+      <div class="hiring">NOW HIRING</div>
+      <div class="name">CRUDE CAB</div>
+      <div class="sub">Elk City, Oklahoma</div>
+      <div class="crime">Crackhead Cowboy got himself a taxi. Nobody checked his license.</div>
+      <hr class="divider">
+      <div class="rules">
+        <div class="rule"><div class="icon">&#128070;</div><div><b>STEER</b><span>Drag your left thumb anywhere on the left side.</span></div></div>
+        <div class="rule"><div class="icon">&#9981;</div><div><b>GAS AND BRAKE</b><span>Right thumb. Brake while turning at speed to powerslide. Brake when stopped to back up.</span></div></div>
+        <div class="rule"><div class="icon">&#127866;</div><div><b>HAUL ROUGHNECKS</b><span>Stop in a light beam to pick up a fare. Follow the arrow to Country Palace, The Longhorn, Knucklehead Red's or the Payzone.</span></div></div>
+        <div class="rule"><div class="icon">&#128176;</div><div><b>TIPS</b><span>Near misses, drifts, big air off the railroad tracks and dodging the train all pay. Crash too much and your fare hurls.</span></div></div>
+      </div>
+      <div class="reward">Best shift <b id="title-best">$0</b></div>
+      <button class="btn" id="start-btn">START SHIFT</button>
+      <div class="kbd">Keyboard: arrows or WASD, SPACE to brake</div>
+      <a class="back" href="../">Back to portfolio</a>
+    </div>
+  </div>
+
+  <div id="pause" class="overlay hidden">
+    <div class="poster small">
+      <div class="name">ON BREAK</div>
+      <button class="btn" id="resume-btn">BACK TO WORK</button>
+      <button class="btn ghost" id="mute-btn">SOUND: ON</button>
+      <button class="btn ghost" id="quit-btn">CLOCK OUT</button>
+    </div>
+  </div>
+
+  <div id="over" class="overlay hidden">
+    <div class="receipt">
+      <div class="r-head">CRUDE CAB CO.</div>
+      <div class="r-sub">ELK CITY, OK &middot; SHIFT RECEIPT</div>
+      <div class="r-line"></div>
+      <div id="r-rows"></div>
+      <div class="r-line"></div>
+      <div class="r-total"><span>TOTAL</span><span id="r-total">$0</span></div>
+      <div id="r-best"></div>
+      <div class="r-thanks" id="r-thanks">Friends don't let friends drive drunk. Call a cab.</div>
+      <button class="btn" id="again-btn">ANOTHER SHIFT</button>
+      <a class="back dark" href="../">Back to portfolio</a>
+    </div>
+  </div>
+
+  <div id="loading">Loading Elk City...</div>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

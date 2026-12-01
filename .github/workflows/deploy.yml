@@ -60,6 +60,15 @@ jobs:
         run: npm run build
         working-directory: lightyears
 
+      # ── Build Crude Cab (Three.js Elk City taxi game) ──
+      - name: Install Crude Cab deps
+        run: npm ci
+        working-directory: elkcab
+
+      - name: Build Crude Cab
+        run: npm run build
+        working-directory: elkcab
+
       # ── Dugout Counter and the mini games are single HTML files, no build needed ──
 
       # ── Not deployed (source kept in repo, intentionally left off GitHub Pages):
@@ -73,6 +82,7 @@ jobs:
           cp -r osrs-inv-tracker/dist _site/osrs-inv-tracker
           cp -r recipebox/dist _site/recipebox
           cp -r lightyears/dist _site/lightyears
+          cp -r elkcab/dist _site/elkcab
           mkdir -p _site/dugoutcounter
           cp dugoutcounter/index.html _site/dugoutcounter/index.html
           cp games/ninja.html games/cowboy.html games/snake.html _site/games/
