@@ -60,6 +60,15 @@ jobs:
         run: npm run build
         working-directory: lightyears
 
+      # ── Build 918 Blast Radius (nuclear blast map) ──
+      - name: Install 918 Blast Radius deps
+        run: npm ci
+        working-directory: blastradius
+
+      - name: Build 918 Blast Radius
+        run: npm run build
+        working-directory: blastradius
+
       # ── Build Crude Cab (Three.js Elk City taxi game) ──
       - name: Install Crude Cab deps
         run: npm ci
@@ -82,6 +91,7 @@ jobs:
           cp -r osrs-inv-tracker/dist _site/osrs-inv-tracker
           cp -r recipebox/dist _site/recipebox
           cp -r lightyears/dist _site/lightyears
+          cp -r blastradius/dist _site/blastradius
           cp -r elkcab/dist _site/elkcab
           mkdir -p _site/dugoutcounter
           cp dugoutcounter/index.html _site/dugoutcounter/index.html
