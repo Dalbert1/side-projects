@@ -1,58 +1,81 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap');
 @import "tailwindcss";
 
+/* Colors come from the family photo: canvas overalls, contrast thread,
+   the blue shirt stripe, and the white door behind them. */
 @theme {
-  /* Warm earthy palette - Carhartt-inspired */
-  --color-cream: oklch(96% 0.01 80);
-  --color-cream-dark: oklch(93% 0.015 80);
-  --color-bark: oklch(22% 0.02 60);
-  --color-bark-light: oklch(30% 0.02 60);
-  --color-rust: oklch(50% 0.14 55);
-  --color-rust-light: oklch(58% 0.12 55);
-  --color-forest: oklch(42% 0.08 155);
-  --color-forest-light: oklch(48% 0.07 155);
-  --color-forest-dark: oklch(32% 0.06 155);
-  --color-sand: oklch(88% 0.03 80);
-  --color-sand-dark: oklch(82% 0.03 80);
-  --color-warm-gray: oklch(55% 0.02 60);
-  --color-warm-gray-light: oklch(70% 0.015 60);
+  --color-paper: #f6f7f5;
+  --color-ink: #1f2428;
+  --color-ink-soft: #4d565c;
+  --color-line: #cfd5d6;
+  --color-field: #7d888d;
+  --color-duck: #85562a;
+  --color-duck-dark: #744a22;
+  --color-thread: #f3cd8c;
+  --color-blue-pale: #d9ebef;
+  --color-blue-deep: #1d5b6c;
 
-  --font-serif: 'DM Serif Display', Georgia, serif;
-  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-slab: 'Zilla Slab', Rockwell, Georgia, serif;
+  --font-sans: 'Public Sans Variable', system-ui, sans-serif;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: var(--font-sans);
-  color: var(--color-bark);
-  background-color: var(--color-cream);
-  -webkit-font-smoothing: antialiased;
-}
-
-h1, h2, h3, h4 {
-  font-family: var(--font-serif);
-}
-
-::selection {
-  background-color: oklch(62% 0.14 55 / 0.25);
-}
-
-/* Smooth focus ring */
-:focus-visible {
-  outline: 2px solid var(--color-rust);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
-/* Reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+    -webkit-text-size-adjust: 100%;
   }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-slab);
+    font-weight: 700;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  button { cursor: pointer; }
+
+  ::selection {
+    background: var(--color-thread);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-blue-deep);
+    outline-offset: 3px;
+  }
+
+  .canvas :focus-visible,
+  footer :focus-visible { outline-color: var(--color-thread); }
+}
+
+/* Woven canvas, like the overalls */
+.canvas {
+  background-color: var(--color-duck);
+  background-image:
+    repeating-linear-gradient(45deg, rgb(0 0 0 / 0.05) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(-45deg, rgb(0 0 0 / 0.05) 0 1px, transparent 1px 3px);
+}
+
+/* Double-needle seam along the bottom of the hero */
+.stitching {
+  height: 20px;
+  background:
+    repeating-linear-gradient(90deg, var(--color-thread) 0 10px, transparent 10px 16px) 0 0 / 100% 2px no-repeat,
+    repeating-linear-gradient(90deg, var(--color-thread) 0 10px, transparent 10px 16px) 0 8px / 100% 2px no-repeat;
+}
+
+.snapshot {
+  rotate: 2deg;
+  box-shadow: 0 14px 34px rgb(35 20 6 / 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
 }

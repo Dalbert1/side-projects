@@ -78,10 +78,19 @@ jobs:
         run: npm run build
         working-directory: elkcab
 
+      # ── Build Handy Randy's (Tulsa house sitting and handyman site) ──
+      - name: Install Handy Randy's deps
+        run: npm ci
+        working-directory: handyrandys
+
+      - name: Build Handy Randy's
+        run: npm run build
+        working-directory: handyrandys
+
       # ── Dugout Counter and the mini games are single HTML files, no build needed ──
 
       # ── Not deployed (source kept in repo, intentionally left off GitHub Pages):
-      #    partyplug, tulsahomehelp, heelerconstruction, haughhoney, handyrandys,
+      #    partyplug, tulsahomehelp, heelerconstruction, haughhoney,
       #    resume-web-app, austinalbert, ww3electricboogaloo, games/battleship.html ──
 
       # ── Merge all builds into one deploy folder ──
@@ -93,6 +102,7 @@ jobs:
           cp -r lightyears/dist _site/lightyears
           cp -r blastradius/dist _site/blastradius
           cp -r elkcab/dist _site/elkcab
+          cp -r handyrandys/dist _site/handyrandys
           mkdir -p _site/dugoutcounter
           cp dugoutcounter/index.html _site/dugoutcounter/index.html
           cp games/ninja.html games/cowboy.html games/snake.html _site/games/
